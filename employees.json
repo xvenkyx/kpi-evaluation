@@ -1,0 +1,19 @@
+{
+  "employees": [
+    {
+      "id": "E001",
+      "name": "Rahul Sharma",
+      "role": "Software Engineer"
+    },
+    {
+      "id": "E002",
+      "name": "Anita Verma",
+      "role": "QA Engineer"
+    },
+    {
+      "id": "E003",
+      "name": "Karan Patel",
+      "role": "Team Lead"
+    }
+  ]
+}

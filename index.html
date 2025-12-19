@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KPI Evaluation System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Employee KPI Evaluation</h1>
+      <p class="subtitle">Each metric is scored from <b>0 to 10</b></p>
+
+      <div class="card fade-in">
+        <label>Select Employee</label>
+        <select id="employeeSelect"></select>
+
+        <div class="metrics">
+          <!-- Delivery -->
+          <div class="section">
+            <h3>Delivery & Output <span>(40%)</span></h3>
+
+            <div class="field">
+              <label>Task Completion <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="delivery" />
+            </div>
+
+            <div class="field">
+              <label>Deadline Adherence <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="delivery" />
+            </div>
+
+            <div class="field">
+              <label>Work Volume <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="delivery" />
+            </div>
+
+            <div class="field">
+              <label>Consistency <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="delivery" />
+            </div>
+          </div>
+
+          <!-- Quality -->
+          <div class="section">
+            <h3>Quality of Work <span>(25%)</span></h3>
+
+            <div class="field">
+              <label>Rework / Errors <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="quality" />
+            </div>
+
+            <div class="field">
+              <label>Attention to Detail <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="quality" />
+            </div>
+
+            <div class="field">
+              <label>Standards Compliance <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="quality" />
+            </div>
+          </div>
+
+          <!-- Ownership -->
+          <div class="section">
+            <h3>Ownership & Reliability <span>(20%)</span></h3>
+
+            <div class="field">
+              <label>Accountability <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="ownership" />
+            </div>
+
+            <div class="field">
+              <label>Proactiveness <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="ownership" />
+            </div>
+
+            <div class="field">
+              <label>Attendance <small>(/10)</small></label>
+              <input type="number" min="0" max="10" data-category="ownership" />
+            </div>
+          </div>
+
+          <!-- Collaboration -->
+          <div class="section">
+            <h3>Collaboration & Growth <span>(15%)</span></h3>
+
+            <div class="field">
+              <label>Teamwork <small>(/10)</small></label>
+              <input
+                type="number"
+                min="0"
+                max="10"
+                data-category="collaboration"
+              />
+            </div>
+
+            <div class="field">
+              <label>Feedback Acceptance <small>(/10)</small></label>
+              <input
+                type="number"
+                min="0"
+                max="10"
+                data-category="collaboration"
+              />
+            </div>
+
+            <div class="field">
+              <label>Skill Growth <small>(/10)</small></label>
+              <input
+                type="number"
+                min="0"
+                max="10"
+                data-category="collaboration"
+              />
+            </div>
+          </div>
+        </div>
+
+        <button onclick="calculateKPI()">Calculate KPI</button>
+
+        <div id="result" class="result hidden">
+          <h2 id="finalScore"></h2>
+          <p id="rating"></p>
+        </div>
+
+        <button id="pdfBtn" class="secondary hidden" onclick="exportPDF()">
+          Export as PDF
+        </button>
+
+        <!-- Printable KPI Report -->
+        <div id="printArea" class="print-area">
+          <h2>KPI Evaluation Report</h2>
+          <p><b>Employee:</b> <span id="pEmployee"></span></p>
+          <p><b>Period:</b> <span id="pPeriod"></span></p>
+
+          <table>
+            <tr>
+              <th>Category</th>
+              <th>Score</th>
+            </tr>
+            <tr>
+              <td>Delivery</td>
+              <td id="pDelivery"></td>
+            </tr>
+            <tr>
+              <td>Quality</td>
+              <td id="pQuality"></td>
+            </tr>
+            <tr>
+              <td>Ownership</td>
+              <td id="pOwnership"></td>
+            </tr>
+            <tr>
+              <td>Collaboration</td>
+              <td id="pCollaboration"></td>
+            </tr>
+            <tr>
+              <th>Final Score</th>
+              <th id="pFinal"></th>
+            </tr>
+            <tr>
+              <th>Rating</th>
+              <th id="pRating"></th>
+            </tr>
+          </table>
+
+          <p class="signature">Manager Signature: _____________________</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
